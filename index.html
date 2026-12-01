@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#eaf6f8">
+  <title>ぺんぎん日記</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <div class="mascot" aria-hidden="true">
+        <img src="images/penguin.png" alt="">
+      </div>
+      <div>
+        <p class="eyebrow">MY LITTLE DIARY</p>
+        <h1>ぺんぎん日記</h1>
+        <p class="subtitle">今日の気持ちを、そっと残そう。</p>
+      </div>
+    </header>
+
+    <section class="panel today-panel">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">TODAY</p>
+          <h2 id="today-label">今日の日記</h2>
+        </div>
+        <span class="date-chip" id="today-date"></span>
+      </div>
+
+      <div class="date-editor">
+        <label for="entry-date">日記の日付</label>
+        <input id="entry-date" type="date">
+        <button id="back-to-today" class="text-button" type="button">今日に戻る</button>
+      </div>
+
+      <p class="question" id="mood-question">今日はどんな一日だった？</p>
+
+      <div class="mood-options" role="group" aria-label="今日の気分">
+        <button class="mood-button" data-mood="good" type="button" aria-pressed="false">
+          <img class="mood-photo" src="images/mood-good.png" alt="">
+          <span>いい日</span>
+        </button>
+        <button class="mood-button" data-mood="normal" type="button" aria-pressed="false">
+          <img class="mood-photo" src="images/mood-normal.jpg" alt="">
+          <span>普通の日</span>
+        </button>
+        <button class="mood-button" data-mood="bad" type="button" aria-pressed="false">
+          <img class="mood-photo" src="images/mood-bad.jpg" alt="">
+          <span>悪い日</span>
+        </button>
+      </div>
+
+      <label class="diary-label" for="diary-text">今日あったこと・感じたこと</label>
+      <textarea id="diary-text" rows="5" maxlength="1000"
+        placeholder="小さなことでも大丈夫。今日のことを書いてみよう。"></textarea>
+
+      <div class="editor-footer">
+        <span id="char-count">0 / 1000</span>
+        <button id="save-button" class="primary-button" type="button">日記を保存する</button>
+      </div>
+      <p id="save-message" class="save-message" aria-live="polite"></p>
+    </section>
+
+    <section class="panel stats-panel">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">YOUR DAYS</p>
+          <h2>日々の記録</h2>
+        </div>
+        <img class="section-photo" src="images/penguin.jpeg" alt="">
+      </div>
+
+      <div class="stats-tabs" role="group" aria-label="集計期間">
+        <button class="stats-tab active" type="button" data-period="all">総合</button>
+        <button class="stats-tab" type="button" data-period="month">今月</button>
+      </div>
+
+      <div class="stats" id="stats">
+        <div class="stat good-stat">
+          <strong id="good-count">0</strong>
+          <span>いい日</span>
+        </div>
+        <div class="stat normal-stat">
+          <strong id="normal-count">0</strong>
+          <span>まぁまぁな日</span>
+        </div>
+        <div class="stat bad-stat">
+          <strong id="bad-count">0</strong>
+          <span>悪い日</span>
+        </div>
+      </div>
+
+      <p id="stats-caption" class="stats-caption">これまでの記録</p>
+      <p class="privacy-note">🔒 日記はこのブラウザの中に保存されます。</p>
+    </section>
+
+    <section class="panel ranking-panel">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">MONTHLY WORDS</p>
+          <h2>月間単語ランキング</h2>
+        </div>
+        <img class="section-photo" src="images/reading.jpg" alt="">
+      </div>
+
+      <div class="ranking-controls">
+        <label for="ranking-month">集計する月</label>
+        <input id="ranking-month" type="month">
+      </div>
+
+      <ol id="word-ranking" class="word-ranking">
+        <li class="ranking-empty">日記を書くと、よく使った単語がここに表示されるよ。</li>
+      </ol>
+
+      <p class="ranking-note">日記の文章から単語を集計します。助詞などの短い語は除外します。</p>
+    </section>
+
+    <section class="panel backup-panel">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">BACKUP</p>
+          <h2>データのバックアップ</h2>
+        </div>
+        <img class="section-photo" src="images/backup.jpg" alt="">
+      </div>
+
+      <p class="backup-description">日記データをファイルとして保存したり、以前のバックアップから復元したりできます。</p>
+
+      <div class="backup-actions">
+        <button id="export-button" class="primary-button" type="button">バックアップを書き出す</button>
+        <label class="secondary-button" for="import-file">バックアップを読み込む</label>
+        <input id="import-file" type="file" accept=".json,application/json" hidden>
+      </div>
+
+      <p id="backup-message" class="save-message" aria-live="polite"></p>
+    </section>
+
+    <section class="panel history-panel">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">MEMORIES</p>
+          <h2>これまでの日記</h2>
+        </div>
+        <span class="history-count" id="history-count">0件</span>
+      </div>
+
+      <div id="diary-list" class="diary-list">
+        <p class="empty-state">まだ日記がありません。今日の出来事を残してみよう！</p>
+      </div>
+    </section>
+
+    <footer>今日という一日を、大切に。</footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
