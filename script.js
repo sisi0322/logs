@@ -1,9 +1,9 @@
 const STORAGE_KEY = "penguin-diary-entries-v1";
 
 const moodInfo = {
-  good: { label: "いい日", image: "images/mood-good.png" },
-  normal: { label: "まぁまぁな日", image: "images/mood-normal.jpg" },
-  bad: { label: "悪い日", image: "images/mood-bad.jpg" }
+  good: { label: "いい日", image: "mood-good.png" },
+  normal: { label: "まぁまぁな日", image: "mood-normal.jpg" },
+  bad: { label: "悪い日", image: "mood-bad.jpg" }
 };
 
 const today = getLocalDateString(new Date());
